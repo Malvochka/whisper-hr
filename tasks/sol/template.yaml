@@ -1,0 +1,7 @@
+id: null
+inputs: []
+setup: []
+commands: []
+outputs: []
+acceptance: []
+on_error: "Остановиться, сообщить команду, clip_id при наличии и traceback. Сохранить валидный кэш."

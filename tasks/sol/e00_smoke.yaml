@@ -1,0 +1,17 @@
+id: E00
+inputs:
+  - "Python 3.11, MUSAN/noise и локальный тренировочный поднабор Golos с JSONL и эталонами."
+  - "В JSONL пути относительно golos_audio_root. Перед запуском подтвердить, что это официальный train."
+setup:
+  - python3.11 -m venv .venv
+  - .venv/bin/python -m pip install setuptools==75.6.0 wheel==0.45.1
+  - .venv/bin/python -m pip install --no-build-isolation .
+  - "Скопировать configs/paths.example.yaml в configs/paths.local.yaml, подставить локальные пути и устройство."
+commands:
+  - .venv/bin/python scripts/build_pilot_manifest.py --paths configs/paths.local.yaml
+  - .venv/bin/python scripts/run_pilot.py E00 --paths configs/paths.local.yaml
+outputs: [manifests/dev_pilot.jsonl, runs/E00/predictions.jsonl, runs/E00/summary.json]
+acceptance:
+  - "Манифест содержит 100 + 100 уникальных клипов dev_fit. Декодированы один шум, одна реплика и цифровая тишина."
+  - "Исполняемые проверки метрик подтверждают полный пропуск слов, пустой ответ и пунктуацию."
+on_error: "Остановиться до E01. Ошибки чтения и загрузки модели считать техническим сбоем."
