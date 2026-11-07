@@ -22,3 +22,14 @@ def dataset(folder, review):
                 continue
         selected.append(row)
     return selected
+
+
+def features(row):
+    segs = row['segments']
+    weights = [len(s['tokens']) for s in segs]
+    probs = row['vad_probs']
+    return [max((s['no_speech_prob'] for s in segs), default=np.nan),
+            np.average([s['avg_logprob'] for s in segs], weights=weights) if sum(weights) else np.nan,
+            max((s['compression_ratio'] for s in segs), default=np.nan),
+            len(row['text'].strip()) / row['duration'],
+            max(probs), np.mean(probs), np.mean(np.asarray(probs) >= 0.5)]
