@@ -33,3 +33,22 @@ def features(row):
             max((s['compression_ratio'] for s in segs), default=np.nan),
             len(row['text'].strip()) / row['duration'],
             max(probs), np.mean(probs), np.mean(np.asarray(probs) >= 0.5)]
+
+
+def fit(x, y, penalty):
+    median = np.nanmedian(x, axis=0)
+    filled = np.where(np.isnan(x), median, x)
+    mean, scale = filled.mean(axis=0), filled.std(axis=0)
+    scale[scale == 0] = 1
+    design = np.column_stack([np.ones(len(x)), (filled-mean)/scale])
+    reg = np.diag([0]+[penalty]*x.shape[1])
+    beta = np.zeros(design.shape[1])
+    for _ in range(100):
+        p = 1/(1+np.exp(-np.clip(design@beta,-700,700)))
+        grad = design.T@(p-y)+reg@beta
+        if np.max(np.abs(grad)) < 1e-7:
+            break
+        beta -= np.linalg.solve(design.T@((p*(1-p))[:,None]*design)+reg, grad)
+    else:
+        raise ValueError('Нет сходимости логистической регрессии')
+    return dict(median=median.tolist(), mean=mean.tolist(), scale=scale.tolist(), beta=beta.tolist())
