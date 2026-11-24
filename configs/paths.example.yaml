@@ -1,0 +1,13 @@
+# Все относительные пути заданы от корня репозитория. Запускать оттуда.
+musan_root: data/musan
+musan_version: SLR17
+# Корень относительно поля audio_filepath; только распакованная тренировочная часть.
+golos_audio_root: data/golos/train
+golos_train_jsonl: data/golos/train/manifest.jsonl
+golos_version: SLR114
+prepared: cache/pilot_inputs
+weights: cache/weights
+predictions: cache/predictions
+manifest: manifests/dev_pilot.jsonl
+runs: runs
+device: cpu  # На Sol с GPU выбрать cuda до E00 и сохранить для E01.

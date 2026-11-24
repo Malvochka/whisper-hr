@@ -1,0 +1,27 @@
+seed: 42
+sample_rate: 16000
+whisper:
+  package_version: "20240930"
+  model: small
+  sha256: 9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794
+  options:
+    language: ru
+    task: transcribe
+    temperature: 0.0
+    beam_size: null
+    best_of: null
+    condition_on_previous_text: false
+    initial_prompt: null
+    fp16: false
+    word_timestamps: false
+    no_speech_threshold: 0.6
+    logprob_threshold: -1.0
+    compression_ratio_threshold: 2.4
+    verbose: null
+silero:
+  package_version: "5.1.2"
+  backend: torchscript
+  device: cpu
+  frame_samples: 512
+  threshold: 0.5
+  reset_per_clip: true

@@ -1,0 +1,11 @@
+id: E01
+inputs: [manifests/dev_pilot.jsonl, configs/paths.local.yaml, configs/whisper_vad.lock.yaml, runs/E00/summary.json]
+setup: ["Использовать окружение и устройство E00. Проверить прослушиванием предварительные метки MUSAN перед содержательными выводами."]
+commands:
+  - .venv/bin/python scripts/run_pilot.py E01 --paths configs/paths.local.yaml
+outputs: [runs/E01/predictions.jsonl, runs/E01/summary.json, cache/predictions/]
+acceptance:
+  - "200 строк, 200 уникальных ID. Для каждого есть сегменты Whisper, исходный текст, покадровый VAD и ключ кэша."
+  - "Отчёт даёт предварительный HR, WER, число записей с ложным текстом, покрытие, время и память."
+  - "При <10 ложных ответах или <5 записях с такими ответами сообщить результат для решения о расширении."
+on_error: "После устранения причины повторить команду. Готовые поклиповые записи используются повторно."
