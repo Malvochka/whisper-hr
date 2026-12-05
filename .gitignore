@@ -14,3 +14,5 @@ configs/paths.local.yaml
 *.egg-info/
 build/
 dist/
+/work/
+/outputs/
